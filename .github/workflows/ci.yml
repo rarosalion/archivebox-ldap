@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: hadolint/hadolint-action@v3.4.0
+        with:
+          dockerfile: Dockerfile
+      - uses: astral-sh/ruff-action@v4.0.1
+        with:
+          args: check --line-length 120 .
+      - name: Run actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: docker/setup-buildx-action@v4.2.0
+      - uses: docker/build-push-action@v7.3.0
+        with:
+          context: .
+          load: true
+          tags: archivebox-ldap:test
+      - name: Run tests in the image
+        run: |
+          docker run --rm --entrypoint /venv/bin/python \
+            -v "$PWD/tests:/tests:ro" archivebox-ldap:test -m unittest discover -s /tests -v
