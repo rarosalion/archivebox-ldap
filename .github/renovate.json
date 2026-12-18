@@ -3,6 +3,7 @@
   "extends": ["config:recommended", ":semanticCommits"],
   "labels": ["dependencies"],
   "schedule": ["before 4am on monday"],
+  "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
       "matchManagers": ["dockerfile"],
