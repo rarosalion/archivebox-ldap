@@ -25,6 +25,14 @@ class ConfigureTest(unittest.TestCase):
         self.assertIn("AUTH_LDAP_REQUIRE_GROUP", settings)
         self.assertNotIn("AUTH_LDAP_GLOBAL_OPTIONS", settings)
 
+    def test_membership_does_not_use_ldap_compare(self):
+        settings = {"AUTH_LDAP_SERVER_URI": "ldaps://ldap.example.com"}
+        with mock.patch.dict(os.environ, ENV, clear=True):
+            ldap_groups.configure(settings)
+        ldap_user = mock.Mock()
+        self.assertIsNone(settings["AUTH_LDAP_GROUP_TYPE"].is_member(ldap_user, ENV["LDAP_ADMIN_GROUP_DN"]))
+        ldap_user.connection.compare_s.assert_not_called()
+
     def test_ca_file_sets_tls_option(self):
         settings = {"AUTH_LDAP_SERVER_URI": "ldaps://ldap.example.com"}
         with mock.patch.dict(os.environ, {**ENV, "LDAP_CA_CERT_FILE": "/ca.pem"}, clear=True):
