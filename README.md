@@ -6,7 +6,7 @@ The image contains no site-specific configuration. Everything is set through env
 
 ## Image
 
-`ghcr.io/rarosalion/archivebox-ldap`, tagged `X.Y.Z`, `latest` and `archivebox-{upstream version}`. Releases follow semantic versioning from conventional commit messages, and Renovate opens a PR when a new ArchiveBox version is released.
+`ghcr.io/rarosalion/archivebox-ldap`, tagged `X.Y.Z`, `latest` and `archivebox-{upstream version}`. Releases follow semantic versioning from conventional commit messages, and the Renovate GitHub App (configured in `.github/renovate.json`) opens a PR when a new ArchiveBox version is released.
 
 ## Configuration
 
