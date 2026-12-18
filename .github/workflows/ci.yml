@@ -16,9 +16,8 @@ jobs:
       - uses: hadolint/hadolint-action@v3.4.0
         with:
           dockerfile: Dockerfile
-      - uses: astral-sh/ruff-action@v4.0.1
-        with:
-          args: check --line-length 120 .
+      - name: Run ruff
+        run: pipx run ruff check --line-length 120 .
       - name: Run actionlint
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
 
