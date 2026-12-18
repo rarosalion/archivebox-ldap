@@ -15,6 +15,12 @@
       "matchManagers": ["github-actions"],
       "semanticCommitType": "chore",
       "description": "Workflow action updates do not change the image."
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "2 days",
+      "automerge": true,
+      "description": "Minor and patch updates merge automatically once CI passes and the release is at least two days old."
     }
   ]
 }
