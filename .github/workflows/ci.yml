@@ -16,7 +16,7 @@ jobs:
       - uses: hadolint/hadolint-action@v3.4.0
         with:
           dockerfile: Dockerfile
-      - uses: astral-sh/ruff-action@v4.0.1
+      - uses: astral-sh/ruff-action@v4.1.0
         with:
           args: check --line-length 120 .
       - name: Run actionlint
