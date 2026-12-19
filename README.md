@@ -16,7 +16,7 @@ Set the standard ArchiveBox LDAP options (`LDAP_ENABLED`, `LDAP_SERVER_URI`, `LD
 |---|---|
 | `LDAP_GROUP_BASE` | Search base for groups. |
 | `LDAP_ADMIN_GROUP_DN` | Members get staff and superuser. |
-| `LDAP_USER_GROUP_DN` | Members can sign in without admin rights. |
+| `LDAP_USER_GROUP_DN` | Members can browse all snapshots, including private ones, and add new URLs. They get staff but not superuser, and cannot change or delete existing items. |
 | `LDAP_CA_CERT_FILE` | Optional CA bundle used to verify the LDAPS server. |
 
 A user must be in one of the two groups to sign in. Group membership is checked at sign-in, so removing a user from a group takes effect at their next login.
