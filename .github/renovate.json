@@ -17,6 +17,11 @@
       "description": "Workflow action updates do not change the image."
     },
     {
+      "matchFileNames": ["integration/**"],
+      "semanticCommitType": "chore",
+      "description": "Updates to the integration test do not change the image."
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "minimumReleaseAge": "2 days",
       "automerge": true,

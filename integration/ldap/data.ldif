@@ -1,0 +1,47 @@
+dn: dc=test
+objectClass: dcObject
+objectClass: organization
+o: test
+dc: test
+
+dn: ou=users,dc=test
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=test
+objectClass: organizationalUnit
+ou: groups
+
+dn: cn=bind,ou=users,dc=test
+objectClass: inetOrgPerson
+cn: bind
+sn: bind
+userPassword: bind-test-password
+
+dn: cn=alice,ou=users,dc=test
+objectClass: inetOrgPerson
+cn: alice
+sn: alice
+userPassword: alice-test-password
+
+dn: cn=bob,ou=users,dc=test
+objectClass: inetOrgPerson
+cn: bob
+sn: bob
+userPassword: bob-test-password
+
+dn: cn=mallory,ou=users,dc=test
+objectClass: inetOrgPerson
+cn: mallory
+sn: mallory
+userPassword: mallory-test-password
+
+dn: cn=archivebox-admins,ou=groups,dc=test
+objectClass: group
+cn: archivebox-admins
+member: cn=alice,ou=users,dc=test
+
+dn: cn=archivebox-users,ou=groups,dc=test
+objectClass: group
+cn: archivebox-users
+member: cn=bob,ou=users,dc=test
