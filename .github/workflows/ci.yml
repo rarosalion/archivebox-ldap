@@ -16,6 +16,9 @@ jobs:
       - uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: Dockerfile
+      - uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: integration/ldap/Dockerfile
       - name: Run ruff
         run: pipx run ruff check --line-length 120 .
       - name: Run actionlint
@@ -35,3 +38,5 @@ jobs:
         run: |
           docker run --rm --entrypoint /venv/bin/python \
             -v "$PWD/tests:/tests:ro" archivebox-ldap:test -m unittest discover -s /tests -v
+      - name: Check LDAP login and roles against a test directory
+        run: python3 integration/run.py
