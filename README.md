@@ -20,3 +20,9 @@ Set the standard ArchiveBox LDAP options (`LDAP_ENABLED`, `LDAP_SERVER_URI`, `LD
 | `LDAP_CA_CERT_FILE` | Optional CA bundle used to verify the LDAPS server. |
 
 A user must be in one of the two groups to sign in. Group membership is checked at sign-in, so removing a user from a group takes effect at their next login.
+
+ArchiveBox shows a first-run setup form instead of the login page until a local superuser exists, so create one (`archivebox manage createsuperuser`) before anyone signs in with LDAP.
+
+## Tests
+
+`python3 integration/run.py` builds the image, starts it against a throwaway OpenLDAP server with Docker Compose, and checks who can sign in and what each role can do. CI runs it on every pull request.

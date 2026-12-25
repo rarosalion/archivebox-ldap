@@ -1,0 +1,26 @@
+name: archivebox-ldap-integration
+
+services:
+  ldap:
+    build: ./ldap
+
+  archivebox:
+    image: ${IMAGE:-archivebox-ldap:test}
+    pull_policy: never
+    depends_on: [ldap]
+    ports:
+      - "127.0.0.1::5797"
+    environment:
+      ALLOWED_HOSTS: "*"
+      SERVER_SECURITY_MODE: safe-onedomain-nojsreplay
+      LDAP_ENABLED: "True"
+      LDAP_SERVER_URI: ldap://ldap:389
+      LDAP_BIND_DN: cn=bind,ou=users,dc=test
+      LDAP_BIND_PASSWORD: bind-test-password
+      LDAP_USER_BASE: ou=users,dc=test
+      LDAP_USER_FILTER: (cn=%(user)s)
+      LDAP_USERNAME_ATTR: cn
+      LDAP_CREATE_SUPERUSER: "False"
+      LDAP_GROUP_BASE: ou=groups,dc=test
+      LDAP_ADMIN_GROUP_DN: cn=archivebox-admins,ou=groups,dc=test
+      LDAP_USER_GROUP_DN: cn=archivebox-users,ou=groups,dc=test
